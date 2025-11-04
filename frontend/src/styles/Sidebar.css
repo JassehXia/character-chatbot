@@ -1,0 +1,46 @@
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background-color: #120012;
+    border-right: 1px solid #3a0a3a;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    color: #e0d9ff;
+}
+
+.sidebar-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #bb86fc;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.character-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.character-item {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    background-color: #1f001f;
+    color: #e0d9ff;
+}
+
+.character-item:hover {
+    background: linear-gradient(90deg, #7b2ff7, #000000);
+    color: white;
+}
+
+.character-item.active {
+    background: linear-gradient(90deg, #7b2ff7, #000000);
+    color: #fff;
+    font-weight: bold;
+}
