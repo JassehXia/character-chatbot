@@ -1,12 +1,29 @@
 .sidebar {
-    width: 240px;
-    height: 100vh;
-    background-color: #120012;
-    border-right: 1px solid #3a0a3a;
+    width: 220px;
+    height: 70vh;
+    background: #0b0014;
+    border-right: 1px solid #2a004f;
+    color: white;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    color: #e0d9ff;
+}
+
+.sign-in-button {
+    background: linear-gradient(135deg, #7b2ff7, #f107a3);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    margin-bottom: 20px;
+}
+
+.sign-in-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(123, 47, 247, 0.6);
 }
 
 .sidebar-title {
@@ -35,12 +52,12 @@
 }
 
 .character-item:hover {
-    background: linear-gradient(90deg, #7b2ff7, #000000);
+    background: linear-gradient(90deg, #7b2ff7, #f107a3);
     color: white;
 }
 
 .character-item.active {
-    background: linear-gradient(90deg, #7b2ff7, #000000);
+    background: linear-gradient(90deg, #7b2ff7, #f107a3);
     color: #fff;
     font-weight: bold;
 }

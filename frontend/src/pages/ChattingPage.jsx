@@ -29,10 +29,12 @@ const ChattingPage = () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                    user_email: 'your_test_email@example.com', // <- add this
                     message: inputMessage,
                     character: selectedCharacter,
                 }),
             });
+
 
             const data = await response.json();
             const botMessage = { text: data.reply, sender: 'bot' };

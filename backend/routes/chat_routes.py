@@ -6,25 +6,27 @@ import os
 
 router = APIRouter()
 
-# create OpenAI client
+# OpenAI client
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 @router.post("/chat")
 async def chat_endpoint(request: Request):
     try:
         data = await request.json()
-        message = data.get("message")
-        character = data.get("character", "Default AI")
 
-        if not message:
-            return {"error": "No message provided"}
+        # Required data
+        user_email = data.get("user_email")
+        character = data.get("character", "Default AI")
+        message = data.get("message")
+
+        if not user_email or not message:
+            return {"error": "Missing user_email or message"}
 
         # Save user message
-        save_message(character, "user", message)
+        save_message(user_email, character, "user", message)
 
         # Retrieve previous memory
-        memory_doc = get_memory(character)
-        memory_messages = memory_doc["messages"] if memory_doc else []
+        memory_messages = get_memory(user_email, character)
 
         # Prepare messages for OpenAI
         messages = [{"role": m["role"], "content": m["content"]} for m in memory_messages]
@@ -37,7 +39,7 @@ async def chat_endpoint(request: Request):
         # Append current user message
         messages.append({"role": "user", "content": message})
 
-        # Generate response
+        # Generate response from OpenAI
         completion = client.chat.completions.create(
             model="gpt-3.5-turbo",
             messages=messages
@@ -46,7 +48,7 @@ async def chat_endpoint(request: Request):
         reply = completion.choices[0].message.content.strip()
 
         # Save bot reply
-        save_message(character, "bot", reply)
+        save_message(user_email, character, "bot", reply)
 
         return {"reply": reply}
 
